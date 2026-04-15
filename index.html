@@ -1,0 +1,1403 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dean the Duplex Dude | Sacramento Income Property Specialist</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow:ital,wght@0,400;0,600;0,700;1,400&family=Barlow+Condensed:wght@500;700;900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --gold: #C9A84C;
+    --gold-light: #E8C97A;
+    --gold-dark: #9A7A30;
+    --navy: #0D1B2A;
+    --navy-mid: #1A2E42;
+    --navy-light: #243B55;
+    --off-white: #F5F1EA;
+    --warm-gray: #D4CFC6;
+    --red: #C0392B;
+    --text-light: #F5F1EA;
+    --text-muted: #A09A8F;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Barlow', sans-serif;
+    background: var(--navy);
+    color: var(--text-light);
+    overflow-x: hidden;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    background: rgba(13,27,42,0.95);
+    backdrop-filter: blur(8px);
+    border-bottom: 2px solid var(--gold);
+    padding: 0 2rem;
+    height: 68px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .nav-brand {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.6rem;
+    color: var(--gold);
+    letter-spacing: 2px;
+    text-decoration: none;
+    line-height: 1;
+  }
+
+  .nav-brand span { color: var(--off-white); }
+
+  .nav-links {
+    display: flex;
+    gap: 2rem;
+    list-style: none;
+    align-items: center;
+  }
+
+  .nav-links a {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 700;
+    font-size: 0.9rem;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--warm-gray);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+
+  .nav-links a:hover { color: var(--gold); }
+
+  .nav-cta {
+    background: var(--gold) !important;
+    color: var(--navy) !important;
+    padding: 0.5rem 1.2rem;
+    border-radius: 2px;
+  }
+
+  .nav-cta:hover { background: var(--gold-light) !important; }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    background:
+      linear-gradient(160deg, rgba(13,27,42,0.85) 40%, rgba(201,168,76,0.12) 100%),
+      url('https://images.unsplash.com/photo-1560518883-ce09059eeffa?w=1600&q=80') center/cover no-repeat;
+    display: flex;
+    align-items: center;
+    padding: 100px 4rem 4rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 120px;
+    background: linear-gradient(transparent, var(--navy));
+  }
+
+  .hero-grid {
+    display: grid;
+    grid-template-columns: 1fr 420px;
+    gap: 4rem;
+    align-items: center;
+    max-width: 1200px;
+    margin: 0 auto;
+    width: 100%;
+    position: relative;
+    z-index: 1;
+  }
+
+  .hero-eyebrow {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.85rem;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 1rem;
+  }
+
+  .hero-headline {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(4rem, 8vw, 7rem);
+    line-height: 0.9;
+    letter-spacing: 2px;
+    color: var(--off-white);
+    margin-bottom: 1.5rem;
+  }
+
+  .hero-headline .accent { color: var(--gold); }
+
+  .hero-sub {
+    font-size: 1.15rem;
+    color: var(--warm-gray);
+    line-height: 1.7;
+    max-width: 520px;
+    margin-bottom: 2rem;
+  }
+
+  .hero-stats {
+    display: flex;
+    gap: 2.5rem;
+    margin-bottom: 2.5rem;
+  }
+
+  .stat-item .stat-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 2.4rem;
+    color: var(--gold);
+    line-height: 1;
+  }
+
+  .stat-item .stat-label {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.78rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--text-muted);
+  }
+
+  .hero-btns {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+  }
+
+  .btn-primary {
+    background: var(--gold);
+    color: var(--navy);
+    padding: 0.9rem 2rem;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 700;
+    font-size: 1rem;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    border: none;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-block;
+    transition: background 0.2s, transform 0.15s;
+  }
+
+  .btn-primary:hover { background: var(--gold-light); transform: translateY(-2px); }
+
+  .btn-outline {
+    background: transparent;
+    color: var(--off-white);
+    padding: 0.9rem 2rem;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 700;
+    font-size: 1rem;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    border: 2px solid var(--gold);
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-block;
+    transition: all 0.2s;
+  }
+
+  .btn-outline:hover { background: var(--gold); color: var(--navy); transform: translateY(-2px); }
+
+  /* Hero Contact Card */
+  .hero-card {
+    background: rgba(26,46,66,0.9);
+    border: 1px solid var(--gold-dark);
+    padding: 2.5rem;
+    position: relative;
+  }
+
+  .hero-card::before {
+    content: '';
+    position: absolute;
+    top: -2px; left: -2px; right: -2px; bottom: -2px;
+    background: linear-gradient(135deg, var(--gold-dark), transparent, var(--gold-dark));
+    z-index: -1;
+  }
+
+  .hero-card h3 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.8rem;
+    letter-spacing: 2px;
+    color: var(--gold);
+    margin-bottom: 0.5rem;
+  }
+
+  .hero-card p {
+    color: var(--warm-gray);
+    font-size: 0.9rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .contact-form input,
+  .contact-form select,
+  .contact-form textarea {
+    width: 100%;
+    background: rgba(13,27,42,0.8);
+    border: 1px solid var(--navy-light);
+    color: var(--off-white);
+    padding: 0.75rem 1rem;
+    font-family: 'Barlow', sans-serif;
+    font-size: 0.9rem;
+    margin-bottom: 0.75rem;
+    transition: border-color 0.2s;
+    outline: none;
+  }
+
+  .contact-form input:focus,
+  .contact-form select:focus,
+  .contact-form textarea:focus {
+    border-color: var(--gold);
+  }
+
+  .contact-form select option { background: var(--navy); }
+
+  .contact-form textarea { min-height: 80px; resize: vertical; }
+
+  .contact-form button {
+    width: 100%;
+    background: var(--gold);
+    color: var(--navy);
+    border: none;
+    padding: 1rem;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 700;
+    font-size: 1.1rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: background 0.2s;
+  }
+
+  .contact-form button:hover { background: var(--gold-light); }
+
+  /* ── SECTION COMMONS ── */
+  section { padding: 6rem 2rem; }
+
+  .container { max-width: 1200px; margin: 0 auto; }
+
+  .section-label {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.8rem;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 0.75rem;
+  }
+
+  .section-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(2.5rem, 5vw, 4rem);
+    letter-spacing: 2px;
+    color: var(--off-white);
+    line-height: 1;
+    margin-bottom: 1.5rem;
+  }
+
+  .section-title .accent { color: var(--gold); }
+
+  .divider {
+    width: 60px;
+    height: 3px;
+    background: var(--gold);
+    margin-bottom: 2rem;
+  }
+
+  /* ── LISTINGS BAND ── */
+  .listings-band {
+    background: var(--gold);
+    padding: 1.5rem 2rem;
+    text-align: center;
+  }
+
+  .listings-band-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 3rem;
+    flex-wrap: wrap;
+  }
+
+  .listings-band .band-label {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 900;
+    font-size: 1rem;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--navy);
+    white-space: nowrap;
+  }
+
+  .county-links {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .county-link {
+    background: var(--navy);
+    color: var(--gold);
+    padding: 0.5rem 1.2rem;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 700;
+    font-size: 0.85rem;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    text-decoration: none;
+    transition: all 0.2s;
+    border: 1px solid transparent;
+  }
+
+  .county-link:hover {
+    background: var(--navy-mid);
+    border-color: var(--gold-light);
+    transform: translateY(-2px);
+  }
+
+  /* ── WHY DEAN ── */
+  #why { background: var(--navy-mid); }
+
+  .why-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 5rem;
+    align-items: start;
+  }
+
+  .why-cards {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5rem;
+  }
+
+  .why-card {
+    background: var(--navy);
+    border: 1px solid rgba(201,168,76,0.2);
+    padding: 1.5rem;
+    transition: border-color 0.2s, transform 0.2s;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .why-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0;
+    width: 3px;
+    height: 0;
+    background: var(--gold);
+    transition: height 0.3s;
+  }
+
+  .why-card:hover { border-color: var(--gold); transform: translateY(-3px); }
+  .why-card:hover::before { height: 100%; }
+
+  .why-card .icon {
+    font-size: 2rem;
+    margin-bottom: 0.75rem;
+  }
+
+  .why-card h4 {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 700;
+    font-size: 1rem;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 0.5rem;
+  }
+
+  .why-card p {
+    font-size: 0.88rem;
+    color: var(--warm-gray);
+    line-height: 1.6;
+  }
+
+  .why-text p {
+    color: var(--warm-gray);
+    line-height: 1.8;
+    margin-bottom: 1.2rem;
+    font-size: 1rem;
+  }
+
+  .quote-block {
+    border-left: 3px solid var(--gold);
+    padding: 1rem 1.5rem;
+    background: rgba(201,168,76,0.06);
+    font-style: italic;
+    font-size: 1.05rem;
+    color: var(--off-white);
+    margin: 2rem 0;
+    line-height: 1.7;
+  }
+
+  /* ── COUNTIES ── */
+  #counties { background: var(--navy); }
+
+  .counties-intro {
+    max-width: 680px;
+    margin-bottom: 3rem;
+  }
+
+  .counties-intro p {
+    color: var(--warm-gray);
+    line-height: 1.8;
+  }
+
+  .county-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 1.5rem;
+  }
+
+  .county-card {
+    background: var(--navy-mid);
+    border: 1px solid rgba(201,168,76,0.2);
+    padding: 2rem 1.5rem;
+    text-align: center;
+    text-decoration: none;
+    transition: all 0.25s;
+    position: relative;
+    overflow: hidden;
+    display: block;
+  }
+
+  .county-card::after {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 3px;
+    background: var(--gold);
+    transform: scaleX(0);
+    transition: transform 0.3s;
+  }
+
+  .county-card:hover {
+    border-color: var(--gold);
+    transform: translateY(-5px);
+    background: var(--navy-light);
+  }
+
+  .county-card:hover::after { transform: scaleX(1); }
+
+  .county-card .county-icon {
+    font-size: 2.2rem;
+    margin-bottom: 1rem;
+    display: block;
+  }
+
+  .county-card h3 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.4rem;
+    letter-spacing: 2px;
+    color: var(--gold);
+    margin-bottom: 0.4rem;
+  }
+
+  .county-card p {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.78rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--text-muted);
+  }
+
+  .county-card .county-cta {
+    margin-top: 1rem;
+    display: inline-block;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--gold);
+    border-bottom: 1px solid var(--gold-dark);
+    transition: color 0.2s;
+  }
+
+  /* ── SERVICES ── */
+  #services { background: var(--navy-mid); }
+
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2rem;
+  }
+
+  .service-card {
+    padding: 2.5rem 2rem;
+    background: var(--navy);
+    border-top: 3px solid var(--gold-dark);
+    transition: border-color 0.2s;
+  }
+
+  .service-card:hover { border-top-color: var(--gold); }
+
+  .service-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 3rem;
+    color: rgba(201,168,76,0.15);
+    line-height: 1;
+    margin-bottom: 0.5rem;
+  }
+
+  .service-card h3 {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 700;
+    font-size: 1.1rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 0.75rem;
+  }
+
+  .service-card p {
+    color: var(--warm-gray);
+    font-size: 0.9rem;
+    line-height: 1.7;
+  }
+
+  /* ── ABOUT ── */
+  #about { background: var(--navy); }
+
+  .about-grid {
+    display: grid;
+    grid-template-columns: 380px 1fr;
+    gap: 5rem;
+    align-items: start;
+  }
+
+  .about-photo-wrap {
+    position: relative;
+  }
+
+  .about-photo-wrap::before {
+    content: '';
+    position: absolute;
+    top: 20px; left: 20px; right: -20px; bottom: -20px;
+    border: 2px solid var(--gold-dark);
+    z-index: 0;
+  }
+
+  .about-photo {
+    width: 100%;
+    aspect-ratio: 3/4;
+    object-fit: cover;
+    position: relative;
+    z-index: 1;
+    filter: grayscale(20%);
+  }
+
+  .about-photo-placeholder {
+    width: 100%;
+    aspect-ratio: 3/4;
+    background: linear-gradient(135deg, var(--navy-mid), var(--navy-light));
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    z-index: 1;
+    border: 1px solid var(--navy-light);
+  }
+
+  .about-photo-placeholder .placeholder-icon {
+    font-size: 5rem;
+    margin-bottom: 1rem;
+    opacity: 0.3;
+  }
+
+  .about-photo-placeholder p {
+    font-family: 'Barlow Condensed', sans-serif;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    font-size: 0.8rem;
+    color: var(--text-muted);
+  }
+
+  .about-badge {
+    position: absolute;
+    bottom: -10px;
+    right: -10px;
+    background: var(--gold);
+    color: var(--navy);
+    padding: 1.2rem;
+    z-index: 2;
+    text-align: center;
+  }
+
+  .about-badge .badge-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 2rem;
+    line-height: 1;
+    display: block;
+  }
+
+  .about-badge .badge-text {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+  }
+
+  .about-content p {
+    color: var(--warm-gray);
+    line-height: 1.8;
+    margin-bottom: 1.2rem;
+  }
+
+  .credentials {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+    margin-top: 2rem;
+  }
+
+  .cred-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.75rem;
+  }
+
+  .cred-item .cred-icon { color: var(--gold); font-size: 1.1rem; margin-top: 0.1rem; }
+
+  .cred-item span {
+    font-size: 0.9rem;
+    color: var(--warm-gray);
+    line-height: 1.4;
+  }
+
+  .dre-tag {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.75rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    margin-top: 2rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid rgba(255,255,255,0.1);
+  }
+
+  /* ── PROCESS ── */
+  #process { background: var(--navy-mid); }
+
+  .process-steps {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 0;
+    position: relative;
+    margin-top: 3rem;
+  }
+
+  .process-steps::before {
+    content: '';
+    position: absolute;
+    top: 32px;
+    left: 12.5%;
+    right: 12.5%;
+    height: 2px;
+    background: linear-gradient(to right, var(--gold-dark), var(--gold), var(--gold-dark));
+    z-index: 0;
+  }
+
+  .step {
+    text-align: center;
+    padding: 0 1.5rem;
+    position: relative;
+    z-index: 1;
+  }
+
+  .step-num {
+    width: 64px;
+    height: 64px;
+    background: var(--navy-mid);
+    border: 2px solid var(--gold);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 1.5rem;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.6rem;
+    color: var(--gold);
+  }
+
+  .step h4 {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 700;
+    font-size: 1rem;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--off-white);
+    margin-bottom: 0.75rem;
+  }
+
+  .step p {
+    font-size: 0.88rem;
+    color: var(--warm-gray);
+    line-height: 1.6;
+  }
+
+  /* ── TESTIMONIALS ── */
+  #testimonials { background: var(--navy); }
+
+  .testimonials-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2rem;
+    margin-top: 3rem;
+  }
+
+  .testimonial {
+    background: var(--navy-mid);
+    padding: 2rem;
+    border: 1px solid rgba(201,168,76,0.15);
+    position: relative;
+  }
+
+  .testimonial::before {
+    content: '"';
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 5rem;
+    color: var(--gold-dark);
+    opacity: 0.4;
+    position: absolute;
+    top: -0.5rem;
+    left: 1.5rem;
+    line-height: 1;
+  }
+
+  .testimonial-text {
+    color: var(--warm-gray);
+    font-size: 0.95rem;
+    line-height: 1.7;
+    margin-bottom: 1.5rem;
+    font-style: italic;
+    padding-top: 2rem;
+  }
+
+  .testimonial-author {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 700;
+    font-size: 0.9rem;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--gold);
+  }
+
+  .testimonial-role {
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    margin-top: 0.25rem;
+  }
+
+  /* ── CTA BAND ── */
+  .cta-band {
+    background: linear-gradient(135deg, var(--gold-dark) 0%, var(--gold) 50%, var(--gold-dark) 100%);
+    padding: 5rem 2rem;
+    text-align: center;
+  }
+
+  .cta-band h2 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(2.5rem, 5vw, 4.5rem);
+    letter-spacing: 3px;
+    color: var(--navy);
+    margin-bottom: 1rem;
+  }
+
+  .cta-band p {
+    font-size: 1.1rem;
+    color: rgba(13,27,42,0.75);
+    max-width: 560px;
+    margin: 0 auto 2rem;
+    line-height: 1.7;
+  }
+
+  .cta-phone {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 2.5rem;
+    letter-spacing: 3px;
+    color: var(--navy);
+    display: block;
+    margin-bottom: 1.5rem;
+    text-decoration: none;
+  }
+
+  .cta-phone:hover { opacity: 0.75; }
+
+  .btn-navy {
+    background: var(--navy);
+    color: var(--gold);
+    padding: 1rem 2.5rem;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 700;
+    font-size: 1.1rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    border: none;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-block;
+    transition: all 0.2s;
+  }
+
+  .btn-navy:hover { background: var(--navy-mid); transform: translateY(-2px); }
+
+  /* ── FOOTER ── */
+  footer {
+    background: #070F18;
+    padding: 4rem 2rem 2rem;
+    border-top: 2px solid var(--gold-dark);
+  }
+
+  .footer-grid {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1fr;
+    gap: 3rem;
+    margin-bottom: 3rem;
+  }
+
+  .footer-brand .brand-name {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 2rem;
+    color: var(--gold);
+    letter-spacing: 2px;
+    display: block;
+    margin-bottom: 0.25rem;
+  }
+
+  .footer-brand .brand-sub {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.8rem;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    margin-bottom: 1rem;
+  }
+
+  .footer-brand p {
+    color: var(--text-muted);
+    font-size: 0.88rem;
+    line-height: 1.7;
+    max-width: 300px;
+  }
+
+  .footer-col h4 {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 700;
+    font-size: 0.8rem;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 1.25rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 1px solid rgba(201,168,76,0.2);
+  }
+
+  .footer-col ul { list-style: none; }
+
+  .footer-col ul li { margin-bottom: 0.6rem; }
+
+  .footer-col ul li a {
+    color: var(--text-muted);
+    text-decoration: none;
+    font-size: 0.88rem;
+    transition: color 0.2s;
+  }
+
+  .footer-col ul li a:hover { color: var(--gold); }
+
+  .footer-bottom {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding-top: 2rem;
+    border-top: 1px solid rgba(255,255,255,0.05);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1rem;
+  }
+
+  .footer-bottom p {
+    color: var(--text-muted);
+    font-size: 0.8rem;
+  }
+
+  .footer-contact {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+    margin-top: 1rem;
+  }
+
+  .footer-contact a {
+    color: var(--warm-gray);
+    text-decoration: none;
+    font-size: 0.9rem;
+    transition: color 0.2s;
+  }
+
+  .footer-contact a:hover { color: var(--gold); }
+
+  .footer-contact .contact-label {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.7rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--text-muted);
+  }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .hero-content > * {
+    animation: fadeInUp 0.7s ease forwards;
+    opacity: 0;
+  }
+
+  .hero-eyebrow { animation-delay: 0.1s; }
+  .hero-headline { animation-delay: 0.25s; }
+  .hero-sub { animation-delay: 0.4s; }
+  .hero-stats { animation-delay: 0.55s; }
+  .hero-btns { animation-delay: 0.7s; }
+</style>
+</head>
+<body>
+
+<!-- ═══ NAVIGATION ═══ -->
+<nav>
+  <a href="#" class="nav-brand">DEAN <span>THE DUPLEX DUDE</span></a>
+  <ul class="nav-links">
+    <li><a href="#why">Why Dean</a></li>
+    <li><a href="#counties">Find Properties</a></li>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#testimonials">Reviews</a></li>
+    <li><a href="#contact" class="nav-cta">Get Started</a></li>
+  </ul>
+</nav>
+
+<!-- ═══ HERO ═══ -->
+<section class="hero" id="home">
+  <div class="hero-grid">
+    <div class="hero-content">
+      <p class="hero-eyebrow">Sacramento's #1 Income Property Specialist</p>
+      <h1 class="hero-headline">
+        DEAN<br>
+        THE<br>
+        <span class="accent">DUPLEX</span><br>
+        DUDE
+      </h1>
+      <p class="hero-sub">
+        20+ years helping investors buy, sell and profit from duplexes, triplexes, and multi-family properties across the Sacramento region. Acting as listing agent, buyer's agent — or both.
+      </p>
+      <div class="hero-stats">
+        <div class="stat-item">
+          <div class="stat-num">20+</div>
+          <div class="stat-label">Years Experience</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-num">5</div>
+          <div class="stat-label">Counties Served</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-num">2–4</div>
+          <div class="stat-label">Unit Specialist</div>
+        </div>
+      </div>
+      <div class="hero-btns">
+        <a href="#counties" class="btn-primary">Browse Income Properties</a>
+        <a href="#about" class="btn-outline">Meet Dean</a>
+      </div>
+    </div>
+
+    <div class="hero-card" id="contact">
+      <h3>Let's Talk Investment</h3>
+      <p>Tell us what you're looking for and we'll get back to you fast.</p>
+      <div class="contact-form">
+        <input type="text" placeholder="Your Full Name">
+        <input type="tel" placeholder="Phone Number">
+        <input type="email" placeholder="Email Address">
+        <select>
+          <option value="" disabled selected>I'm interested in…</option>
+          <option>Buying a Duplex / Multi-Family</option>
+          <option>Selling an Income Property</option>
+          <option>Investment Strategy Consult</option>
+          <option>1031 Exchange Guidance</option>
+          <option>Assumable Mortgage Properties</option>
+        </select>
+        <select>
+          <option value="" disabled selected>Preferred County</option>
+          <option>Placer County</option>
+          <option>Sacramento County</option>
+          <option>El Dorado County</option>
+          <option>Yolo County</option>
+          <option>Nevada County</option>
+          <option>Multiple Counties</option>
+        </select>
+        <textarea placeholder="Additional details or questions…"></textarea>
+        <button type="button">Send My Request →</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ COUNTY LISTINGS BAND ═══ -->
+<div class="listings-band">
+  <div class="listings-band-inner">
+    <span class="band-label">▸ Browse Income Properties by County:</span>
+    <div class="county-links">
+      <a href="https://www.sca.exprealty.com/agents/2004358/Dean+Bagneschi" class="county-link" target="_blank">Placer County</a>
+      <a href="https://www.sca.exprealty.com/agents/2004358/Dean+Bagneschi" class="county-link" target="_blank">Sacramento County</a>
+      <a href="https://www.sca.exprealty.com/agents/2004358/Dean+Bagneschi" class="county-link" target="_blank">El Dorado County</a>
+      <a href="https://www.sca.exprealty.com/agents/2004358/Dean+Bagneschi" class="county-link" target="_blank">Yolo County</a>
+      <a href="https://www.sca.exprealty.com/agents/2004358/Dean+Bagneschi" class="county-link" target="_blank">Nevada County</a>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ WHY DEAN ═══ -->
+<section id="why">
+  <div class="container">
+    <div class="why-grid">
+      <div class="why-text">
+        <p class="section-label">Why Work With Dean</p>
+        <h2 class="section-title">THE SACRAMENTO<br><span class="accent">DUPLEX DUDE</span><br>DIFFERENCE</h2>
+        <div class="divider"></div>
+        <p>Investment property is competitive and tricky. Most agents dabble in it. Dean <em>lives</em> it. With over two decades working exclusively in the Sacramento region's income property market, Dean Bagneschi brings unmatched local knowledge, investor-to-investor insight, and a deep network of lenders, inspectors, and off-market connections.</p>
+        <div class="quote-block">
+          "Don't lose deals, waste money, or end up in a legal bind. You need a specialist who's seen every scenario — and knows how to position you to win."
+        </div>
+        <p>Whether you're a first-time house-hacker or a seasoned portfolio builder, Dean helps you develop a clear strategy and execute it.</p>
+        <a href="#contact" class="btn-primary" style="margin-top:1rem; display:inline-block;">Schedule a Free Consultation</a>
+      </div>
+
+      <div class="why-cards">
+        <div class="why-card">
+          <div class="icon">🏘️</div>
+          <h4>Deep Local Network</h4>
+          <p>Off-market deals, pocket listings, and investor connections across all five counties before they hit the MLS.</p>
+        </div>
+        <div class="why-card">
+          <div class="icon">💰</div>
+          <h4>Financing Expertise</h4>
+          <p>Multi-family financing is complex. Dean knows the right lenders and how to structure each deal for approval.</p>
+        </div>
+        <div class="why-card">
+          <div class="icon">⚖️</div>
+          <h4>Dual Agency Capable</h4>
+          <p>Serving as listing agent, buyer's agent, or both — handling both sides to streamline your transaction.</p>
+        </div>
+        <div class="why-card">
+          <div class="icon">📊</div>
+          <h4>Investment Strategy</h4>
+          <p>Runs the numbers on projected rental income, cap rate, and cash flow before you make any offer.</p>
+        </div>
+        <div class="why-card">
+          <div class="icon">📋</div>
+          <h4>Tenant-Sensitive Selling</h4>
+          <p>Experienced in selling occupied rentals without disrupting tenant relationships or violating rights.</p>
+        </div>
+        <div class="why-card">
+          <div class="icon">🔁</div>
+          <h4>1031 Exchange</h4>
+          <p>Strategies for deferring capital gains and rolling equity into your next investment property.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ COUNTY SEARCH ═══ -->
+<section id="counties">
+  <div class="container">
+    <p class="section-label">Serving the Greater Sacramento Region</p>
+    <h2 class="section-title">FIND INCOME PROPERTIES<br><span class="accent">IN YOUR COUNTY</span></h2>
+    <div class="divider"></div>
+    <div class="counties-intro">
+      <p>Dean covers the full Sacramento metro region — from the Sierra Foothills to the valley floor. Click any county to browse current income property listings including duplexes, triplexes, quadplexes, and small multi-family homes.</p>
+    </div>
+
+    <div class="county-grid">
+      <a href="https://www.sca.exprealty.com/search#?filters=eyJsb2NhdGlvbnMiOlt7Im5hbWUiOiJQbGFjZXIgQ291bnR5LCBDQSIsInR5cGUiOiJjb3VudHkifV0sInByb3BlcnR5X3R5cGVzIjpbIlJFU19NVUZBTV9SRVNJREVOVEFMX0lOQ09NRSJDFQ==" class="county-card" target="_blank">
+        <span class="county-icon">🏔️</span>
+        <h3>Placer County</h3>
+        <p>Rocklin · Roseville · Lincoln · Auburn · Granite Bay</p>
+        <span class="county-cta">View Listings →</span>
+      </a>
+      <a href="https://www.sca.exprealty.com/agents/2004358/Dean+Bagneschi" class="county-card" target="_blank">
+        <span class="county-icon">🏙️</span>
+        <h3>Sacramento County</h3>
+        <p>Sacramento · Elk Grove · Citrus Heights · Rancho Cordova</p>
+        <span class="county-cta">View Listings →</span>
+      </a>
+      <a href="https://www.sca.exprealty.com/agents/2004358/Dean+Bagneschi" class="county-card" target="_blank">
+        <span class="county-icon">🌲</span>
+        <h3>El Dorado County</h3>
+        <p>El Dorado Hills · Folsom · Shingle Springs · Cameron Park</p>
+        <span class="county-cta">View Listings →</span>
+      </a>
+      <a href="https://www.sca.exprealty.com/agents/2004358/Dean+Bagneschi" class="county-card" target="_blank">
+        <span class="county-icon">🌾</span>
+        <h3>Yolo County</h3>
+        <p>Davis · Woodland · West Sacramento · Winters</p>
+        <span class="county-cta">View Listings →</span>
+      </a>
+      <a href="https://www.sca.exprealty.com/agents/2004358/Dean+Bagneschi" class="county-card" target="_blank">
+        <span class="county-icon">⛰️</span>
+        <h3>Nevada County</h3>
+        <p>Grass Valley · Nevada City · Penn Valley · Truckee</p>
+        <span class="county-cta">View Listings →</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ SERVICES ═══ -->
+<section id="services">
+  <div class="container">
+    <p class="section-label">What We Do</p>
+    <h2 class="section-title">INCOME PROPERTY<br><span class="accent">SERVICES</span></h2>
+    <div class="divider"></div>
+
+    <div class="services-grid">
+      <div class="service-card">
+        <div class="service-num">01</div>
+        <h3>Buying Duplexes & Multi-Family</h3>
+        <p>From house-hackers to seasoned investors, Dean helps buyers identify the right property, model the cash flow, and close with confidence. Duplexes, triplexes, quads, and small apartment buildings.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-num">02</div>
+        <h3>Selling Investment Property</h3>
+        <p>Maximize your exit. Dean knows how to market income properties to the right pool of investors, price for maximum return, and navigate the complexities of selling occupied rental properties.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-num">03</div>
+        <h3>Investment Strategy Consulting</h3>
+        <p>Not sure where to start? Dean offers a no-pressure strategy session to map out your goals, review the market, and identify the right property type and county for your investment timeline.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-num">04</div>
+        <h3>Assumable Mortgage Properties</h3>
+        <p>Unlock below-market financing through assumable mortgages. Dean specializes in identifying these opportunities across the Sacramento region and guiding buyers through the assumption process.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-num">05</div>
+        <h3>1031 Exchange Guidance</h3>
+        <p>Defer capital gains taxes and compound your wealth. Dean coordinates with your CPA and exchange intermediary to ensure a clean, compliant 1031 transaction from identification to close.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-num">06</div>
+        <h3>Cash Flow Analysis & Underwriting</h3>
+        <p>Every property gets a thorough income analysis: projected rents, vacancy rates, operating expenses, and net operating income — so you know your return before you commit.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ ABOUT ═══ -->
+<section id="about">
+  <div class="container">
+    <div class="about-grid">
+      <div class="about-photo-wrap">
+        <img src="data:image/jpeg;base64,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" alt="Dean Bagneschi - Dean the Duplex Dude" class="about-photo">
+        <div class="about-badge">
+          <span class="badge-num">20+</span>
+          <span class="badge-text">Years<br>Expert</span>
+        </div>
+      </div>
+
+      <div class="about-content">
+        <p class="section-label">Senior Investment Advisor</p>
+        <h2 class="section-title">MEET<br><span class="accent">DEAN BAGNESCHI</span></h2>
+        <div class="divider"></div>
+
+        <p>Dean Bagneschi is the Sacramento region's most recognized income property specialist — known throughout the industry as <strong style="color:var(--gold)">Dean the Duplex Dude</strong>. With over 20 years of experience focused on duplexes, triplexes, and small multi-family homes, Dean has built his entire career around one thing: helping investors build wealth through Sacramento-area real estate.</p>
+
+        <p>A trusted resource for first-time investors and seasoned portfolio holders alike, Dean brings rare depth to every transaction — not just market knowledge, but investor empathy. He's been in the trenches: analyzing deals, navigating financing hurdles, managing tenant situations, and closing in competitive markets.</p>
+
+        <p>Based in the Sacramento metro area, Dean covers Placer, Sacramento, El Dorado, Yolo, and Nevada counties — acting as listing agent, buyer's agent, or both sides of the transaction when needed.</p>
+
+        <div class="credentials">
+          <div class="cred-item">
+            <span class="cred-icon">✓</span>
+            <span>REALTOR® – National Association of Realtors</span>
+          </div>
+          <div class="cred-item">
+            <span class="cred-icon">✓</span>
+            <span>Senior Investment Advisor designation</span>
+          </div>
+          <div class="cred-item">
+            <span class="cred-icon">✓</span>
+            <span>Sacramento Duplex Pros Team</span>
+          </div>
+          <div class="cred-item">
+            <span class="cred-icon">✓</span>
+            <span>20+ years Sacramento region focus</span>
+          </div>
+          <div class="cred-item">
+            <span class="cred-icon">✓</span>
+            <span>Listing agent, buyer's agent &amp; dual agency</span>
+          </div>
+          <div class="cred-item">
+            <span class="cred-icon">✓</span>
+            <span>1031 Exchange &amp; Assumable Mortgage specialist</span>
+          </div>
+        </div>
+
+        <p class="dre-tag">DRE License #01239383 &nbsp;|&nbsp; (916) 412-1042 &nbsp;|&nbsp; DeanTheDuplexDude.com</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ PROCESS ═══ -->
+<section id="process">
+  <div class="container">
+    <p class="section-label">How It Works</p>
+    <h2 class="section-title" style="text-align:center">THE PATH TO YOUR<br><span class="accent">NEXT INVESTMENT</span></h2>
+    <div class="divider" style="margin: 0 auto 1rem;"></div>
+
+    <div class="process-steps">
+      <div class="step">
+        <div class="step-num">1</div>
+        <h4>Strategy Session</h4>
+        <p>Free consultation to define your investment goals, timeline, budget, and target cash flow.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">2</div>
+        <h4>Property Search</h4>
+        <p>MLS access plus Dean's off-market network across all five counties — filtered to match your criteria.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">3</div>
+        <h4>Underwriting & Offer</h4>
+        <p>Full income analysis, financing coordination, and a competitive offer strategy to win in a tight market.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">4</div>
+        <h4>Close & Cash Flow</h4>
+        <p>Smooth closing with expert guidance through inspection, financing, and tenant transition planning.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ TESTIMONIALS ═══ -->
+<section id="testimonials">
+  <div class="container">
+    <p class="section-label">Client Reviews</p>
+    <h2 class="section-title">WHAT INVESTORS<br><span class="accent">ARE SAYING</span></h2>
+    <div class="divider"></div>
+
+    <div class="testimonials-grid">
+      <div class="testimonial">
+        <p class="testimonial-text">Dean found us a duplex that was never publicly listed. His knowledge of the Sacramento investor market is unreal — he knew the right price, the right lender, and we closed in 28 days.</p>
+        <div class="testimonial-author">Mark & Lisa T.</div>
+        <div class="testimonial-role">First Duplex Purchase — Placer County</div>
+      </div>
+      <div class="testimonial">
+        <p class="testimonial-text">We were nervous about selling with tenants still in place. Dean handled everything with professionalism. Our tenants were never disrupted and we got well above asking price.</p>
+        <div class="testimonial-author">Robert K.</div>
+        <div class="testimonial-role">Sold Triplex — Sacramento County</div>
+      </div>
+      <div class="testimonial">
+        <p class="testimonial-text">I came to Dean with zero experience in multi-family and he walked me through every step. The cash flow analysis alone saved me from making a costly mistake on my first offer.</p>
+        <div class="testimonial-author">Priya M.</div>
+        <div class="testimonial-role">House Hack Buyer — El Dorado County</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ CTA BAND ═══ -->
+<div class="cta-band">
+  <div class="container" style="text-align:center">
+    <h2>READY TO BUILD YOUR<br>INCOME PORTFOLIO?</h2>
+    <p>Investment property moves fast in Sacramento. Don't get left behind while the best deals sell to insiders. Call Dean or fill out the form above and let's get started.</p>
+    <a href="tel:9164121042" class="cta-phone">(916) 412-1042</a>
+    <br>
+    <a href="#contact" class="btn-navy">Request a Free Consultation</a>
+  </div>
+</div>
+
+<!-- ═══ FOOTER ═══ -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <span class="brand-name">DEAN THE DUPLEX DUDE</span>
+      <span class="brand-sub">Sacramento Duplex Pros</span>
+      <p>Sacramento's most experienced income property specialist. 20+ years helping investors buy and sell duplexes, triplexes, and multi-family homes across the greater Sacramento region.</p>
+      <div class="footer-contact">
+        <span class="contact-label">Direct Line</span>
+        <a href="tel:9164121042">(916) 412-1042</a>
+        <span class="contact-label" style="margin-top:0.5rem">Website</span>
+        <a href="https://www.sca.exprealty.com/agents/2004358/Dean+Bagneschi" target="_blank">DeanTheDuplexDude.com</a>
+      </div>
+    </div>
+
+    <div class="footer-col">
+      <h4>Browse by County</h4>
+      <ul>
+        <li><a href="https://www.sca.exprealty.com/agents/2004358/Dean+Bagneschi" target="_blank">Income in Placer County CA</a></li>
+        <li><a href="https://www.sca.exprealty.com/agents/2004358/Dean+Bagneschi" target="_blank">Income in Sacramento County CA</a></li>
+        <li><a href="https://www.sca.exprealty.com/agents/2004358/Dean+Bagneschi" target="_blank">Income in El Dorado County CA</a></li>
+        <li><a href="https://www.sca.exprealty.com/agents/2004358/Dean+Bagneschi" target="_blank">Income in Yolo County CA</a></li>
+        <li><a href="https://www.sca.exprealty.com/agents/2004358/Dean+Bagneschi" target="_blank">Income in Nevada County CA</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-col">
+      <h4>Services</h4>
+      <ul>
+        <li><a href="https://www.sca.exprealty.com/agents/2004358/Dean+Bagneschi" target="_blank">Buy a Duplex</a></li>
+        <li><a href="https://www.sca.exprealty.com/agents/2004358/Dean+Bagneschi" target="_blank">Sell Investment Property</a></li>
+        <li><a href="https://www.sca.exprealty.com/agents/2004358/Dean+Bagneschi" target="_blank">Investment Strategy</a></li>
+        <li><a href="https://www.sca.exprealty.com/agents/2004358/Dean+Bagneschi" target="_blank">Assumable Mortgages</a></li>
+        <li><a href="https://www.sca.exprealty.com/agents/2004358/Dean+Bagneschi" target="_blank">1031 Exchange</a></li>
+        <li><a href="https://www.sca.exprealty.com/agents/2004358/Dean+Bagneschi" target="_blank">Cash Flow Analysis</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-col">
+      <h4>Quick Links</h4>
+      <ul>
+        <li><a href="#">About Dean</a></li>
+        <li><a href="#">Client Reviews</a></li>
+        <li><a href="#">How It Works</a></li>
+        <li><a href="#">Contact</a></li>
+        <li><a href="#">DRE #01239383</a></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="footer-bottom">
+    <p>© 2025 Dean Bagneschi · Sacramento Duplex Pros · DRE #01239383 · All rights reserved.</p>
+    <p style="color:var(--text-muted); font-size:0.75rem;">Information deemed reliable but not guaranteed. Not intended as legal or financial advice.</p>
+  </div>
+</footer>
+
+</body>
+</html>
